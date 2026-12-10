@@ -1,0 +1,4 @@
+ae970cbd2db5a74a3671e0514c9cc1729e1be97fc1dec8cbb5311687ad62738d  Hapag-0.9.18-glass-preview.apk
+e9918434cef1cc4f7bbee85347b3a0d58f44b12622c66ee5d839560126aec07c  Hapag-0.9.18-glass-preview-source.zip
+1831791a78d0d8c64506f8178c22ba8d057208ab7de6fbb3dbbb392d636ad18a  Hapag-0.9.18-glass-preview-source.bundle
+3dc29db6bad999edf8f9e567562e5c1aa00883456d1ebe7d26f133a3fc918e96  SOURCE.txt
