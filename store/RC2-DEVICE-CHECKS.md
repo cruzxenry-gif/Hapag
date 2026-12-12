@@ -1,8 +1,10 @@
 # Hapag 0.9.19-rc2 · Android 15 emulator checks
 
-The test ran on Google’s Android 15 x86_64 AOSP image with a 4 KiB runtime
-page size. The Cloud computer used software CPU emulation. The image
-contained synthetic test data and no personal diary.
+The upgrade and interaction tests ran on Google’s Android 15 x86_64 AOSP
+image with a 4 KiB runtime page size. The follow-up native test also ran on
+Google’s Android 15 x86_64 16 KiB image, revision 5. Android reported
+`getconf PAGE_SIZE = 16384`. Both emulators used software CPU emulation.
+All diary and nutrition label examples were synthetic.
 
 | Check | Result |
 | --- | --- |
@@ -12,11 +14,16 @@ contained synthetic test data and no personal diary.
 | Offline Tesseract through Android JNI | The updated app loaded the rebuilt x86_64 fallback engine and read “Nutrition Facts Calories 220 Protein 18 g” from a synthetic label. |
 | Direct native OCR check | A separate Android executable loaded the rebuilt libraries and the bundled model and read the same expected values with airplane mode enabled. |
 | 16 KiB package alignment | Both 64-bit ABIs passed the ELF check. Both 64-bit APK splits passed 16 KiB ZIP alignment. |
-| 16 KiB runtime and physical scanner | Pending. The official 16 KiB image download timed out. Camera behavior and performance still need a real device. |
+| Clean install on 16 KiB Android | Pass. The signed bundletool splits installed on a fresh x86_64 emulator in airplane mode and Android reported version code 21. Hapag then opened Today in airplane mode with an empty diary and the Add Almusal slot visible. |
+| 16 KiB native OCR | Pass. The app’s JNI scanner test ran in airplane mode and read Calories 220 and Protein 18 g from the sample. A standalone Android process also loaded all four rebuilt x86_64 libraries and read the same values using the bundled model. |
+| Camera permission denied | Pass on the 4 KiB image. Hapag explained camera access, Android showed its permission prompt, and denial kept Gallery and manual entry available. |
+| Notification permission denied | Pass on the 4 KiB image. Hapag explained the reminder permission and left the reminder off after denial. |
+| Backup export and restore | Pass on the 4 KiB image. The file picker saved a versioned backup with a valid SHA-256 checksum and the synthetic diary. Hapag previewed one meal and one recipe, completed Replace, and showed the restored Egg adobo at 161 kcal. |
 
-The software emulator showed startup and System UI stalls. The final Today
-screen check passed after selecting Wait on a system dialog. This setup
+The software emulators showed system service stalls. The upgraded and clean
+Today screens both rendered after Android finished opening the app. This setup
 cannot establish startup timing for a mid-range phone. The test covers a
-synthetic upgrade and the offline fallback OCR engine. Full-app airplane-mode
-coverage, a separate clean install, permissions, storage failures, traffic,
+synthetic upgrade, package alignment, fallback OCR, permission denials, and
+a successful backup and restore. Full-app airplane-mode coverage, a physical
+phone scan and startup measurement, storage failures, network traffic,
 and Play-delivered signing still need release verification.
