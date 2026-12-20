@@ -1,0 +1,5 @@
+f3fc15c2dd64fa32e60658561decf8e3f556fe6334afb22cf08c2ee876ed96e5  Hapag-0.9.20-rc1.apk
+fabbf4cc702aefdf670e2bd5e74fcb1ab7f3b9ac1d5d5f6473fe66afd309801e  Hapag-0.9.20-rc1-source.zip
+d72eb0e69f30777be6f639e407b6a6e59924adab3ab08fbf1a09f5db9f6db523  Hapag-0.9.20-rc1-source.bundle
+4891f81567851cbd6de47eea79edd2aaade12277068bb827fdfa1b474d37a0b7  SOURCE.txt
+e5e3833e457deb4f9cf1b55ab754a41172ecb63e18b14d7e368cc98fc1a14a0f  Hapag-0.9.20-rc1.aab
